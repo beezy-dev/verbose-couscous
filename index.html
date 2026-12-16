@@ -232,33 +232,9 @@
     }
 
     /* Lip Gloss Folder-Tab Navigation resting on purple baseline */
-    .lip-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-      border-bottom: 1px solid var(--purple);
+    .lip-nav.lip-tablist {
       padding-block-start: 0.15rem;
-    }
-
-    .lip-nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.8rem;
-      font-weight: 600;
-      min-block-size: 2.1rem;
-      padding: 0.4rem 0.9rem;
-      border: 1px solid var(--purple);
-      border-bottom: none;
-      border-radius: 0.35rem 0.35rem 0 0;
-      background: var(--code-bg);
-      display: inline-flex;
-      align-items: center;
-      transition: color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .lip-nav a:hover {
-      color: #ffffff;
-      background: var(--bg-hover);
+      margin-block-end: 0;
     }
 
     /* Main Content Container */
@@ -392,7 +368,7 @@
 
     /* Sections */
     .lip-section {
-      margin-block-end: 2.5rem;
+      margin-block-end: 0;
     }
 
     .lip-sec-head {
@@ -472,14 +448,18 @@
       border-block-end: 3px solid var(--pink-bright);
     }
 
-    /* Zero padding/border/margin/background on tabpanel so hidden="until-found" leaves zero remnants */
+    /* Zero padding/border/margin/background on tabpanel so hidden="until-found" leaves zero remnants.
+       Use normal block flow so hidden panels collapse cleanly and never overlay clicks. */
     .lip-panels {
-      display: grid;
+      display: block;
     }
 
     .lip-tabpanel {
-      grid-area: 1 / 1;
       min-inline-size: 0;
+    }
+
+    .lip-tabpanel[hidden] {
+      pointer-events: none;
     }
 
     /* Lip Gloss Content Box inside Tabpanel */
@@ -858,7 +838,6 @@
 
     @media (pointer: coarse) {
 
-      .lip-nav a,
       .a11y-btn,
       .lip-tab,
       .lip-btn {
@@ -907,7 +886,7 @@
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <div class="term-window">
+  <div class="term-window" data-tabs="sections">
 
     <header class="term-header">
       <div class="term-bar-top">
@@ -930,11 +909,14 @@
         </div>
       </div>
 
-      <nav class="lip-nav" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
-        <a href="#about">About</a>
-      </nav>
+      <div class="lip-nav lip-tablist" role="tablist" aria-label="Sections" data-tab-group="sections">
+        <button type="button" role="tab" id="tab-section-projects" class="lip-tab" aria-selected="true"
+          tabindex="0" data-section-hash="projects">Projects</button>
+        <button type="button" role="tab" id="tab-section-research" class="lip-tab" aria-selected="false"
+          tabindex="-1" data-section-hash="research">Research</button>
+        <button type="button" role="tab" id="tab-section-about" class="lip-tab" aria-selected="false"
+          tabindex="-1" data-section-hash="about">About</button>
+      </div>
     </header>
 
     <main id="main-content" tabindex="-1" class="term-body">
@@ -968,14 +950,16 @@
         </div>
       </div>
 
-      <section id="projects" class="lip-section" aria-labelledby="projects-heading">
-        <div class="lip-sec-head">
-          <h2 id="projects-heading">01 // Projects</h2>
-          <span class="lip-sec-tag">./projects/</span>
-        </div>
+      <div class="lip-panels" data-panel-group="sections">
+        <div class="lip-tabpanel" role="tabpanel" data-panel-group="sections" aria-labelledby="tab-section-projects">
+          <section id="projects" class="lip-section" aria-labelledby="projects-heading">
+            <div class="lip-sec-head">
+              <h2 id="projects-heading">01 // Projects</h2>
+              <span class="lip-sec-tag">./projects/</span>
+            </div>
 
-        <div class="lip-tabs" data-tabs="projects">
-          <div class="lip-tablist" role="tablist" aria-label="Projects">
+            <div class="lip-tabs" data-tabs="projects">
+              <div class="lip-tablist" role="tablist" aria-label="Projects" data-tab-group="projects">
             <button type="button" role="tab" id="tab-aimes" class="lip-tab" aria-selected="true"
               tabindex="0">Aimes</button>
             <button type="button" role="tab" id="tab-ennoia" class="lip-tab" aria-selected="false"
@@ -989,7 +973,7 @@
           </div>
 
           <div class="lip-panels">
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-aimes">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="projects" aria-labelledby="tab-aimes">
               <article class="lip-box accent">
                 <div class="lip-box-meta">
                   <span>AIMES — AI Manufacturing Execution System</span>
@@ -1024,7 +1008,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-ennoia" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="projects" aria-labelledby="tab-ennoia" hidden="until-found">
               <article class="lip-box accent">
                 <div class="lip-box-meta">
                   <span>Ennoia — Source Control &amp; Cognitive Lineage Data Plane</span>
@@ -1059,7 +1043,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-kleidi" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="projects" aria-labelledby="tab-kleidi" hidden="until-found">
               <article class="lip-box">
                 <div class="lip-box-meta">
                   <span>Kleidi — Kubernetes KMSv2 Provider Plugin</span>
@@ -1095,7 +1079,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-trousseau" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="projects" aria-labelledby="tab-trousseau" hidden="until-found">
               <article class="lip-box">
                 <div class="lip-box-meta">
                   <span>Trousseau — Kubernetes KMSv1 Provider Plugin</span>
@@ -1136,7 +1120,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-discoblocks" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="projects" aria-labelledby="tab-discoblocks" hidden="until-found">
               <article class="lip-box">
                 <div class="lip-box-meta">
                   <span>Discoblocks — Declarative Kubernetes Disk Configuration</span>
@@ -1176,15 +1160,17 @@
           </div>
         </div>
       </section>
-
-      <section id="research" class="lip-section" aria-labelledby="research-heading">
-        <div class="lip-sec-head">
-          <h2 id="research-heading">02 // Research Domains</h2>
-          <span class="lip-sec-tag">./research/</span>
         </div>
 
-        <div class="lip-tabs" data-tabs="research">
-          <div class="lip-tablist" role="tablist" aria-label="Research domains">
+        <div class="lip-tabpanel" role="tabpanel" data-panel-group="sections" aria-labelledby="tab-section-research" hidden="until-found">
+          <section id="research" class="lip-section" aria-labelledby="research-heading">
+            <div class="lip-sec-head">
+              <h2 id="research-heading">02 // Research Domains</h2>
+              <span class="lip-sec-tag">./research/</span>
+            </div>
+
+            <div class="lip-tabs" data-tabs="research">
+              <div class="lip-tablist" role="tablist" aria-label="Research domains" data-tab-group="research">
             <button type="button" role="tab" id="tab-res-01" class="lip-tab" aria-selected="true" tabindex="0">Agentic
               Data</button>
             <button type="button" role="tab" id="tab-res-02" class="lip-tab" aria-selected="false"
@@ -1196,7 +1182,7 @@
           </div>
 
           <div class="lip-panels">
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-res-01" tabindex="0">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="research" aria-labelledby="tab-res-01" tabindex="0">
               <article class="lip-box">
                 <div class="lip-box-meta">
                   <span>RES-01 :: AGENTIC DATA FOUNDATIONS</span>
@@ -1220,7 +1206,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-res-02" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="research" aria-labelledby="tab-res-02" hidden="until-found">
               <article class="lip-box">
                 <div class="lip-box-meta">
                   <span>RES-02 :: ZERO-TRUST CRYPTOGRAPHY</span>
@@ -1244,7 +1230,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-res-03" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="research" aria-labelledby="tab-res-03" hidden="until-found">
               <article class="lip-box accent">
                 <div class="lip-box-meta">
                   <span>RES-03 :: AI MES ORCHESTRATION</span>
@@ -1268,7 +1254,7 @@
               </article>
             </div>
 
-            <div class="lip-tabpanel" role="tabpanel" aria-labelledby="tab-res-04" hidden="until-found">
+            <div class="lip-tabpanel" role="tabpanel" data-panel-group="research" aria-labelledby="tab-res-04" hidden="until-found">
               <article class="lip-box accent">
                 <div class="lip-box-meta">
                   <span>RES-04 :: COGNITIVE LINEAGE PLANE</span>
@@ -1294,8 +1280,10 @@
           </div>
         </div>
       </section>
+        </div>
 
-      <section id="about" class="lip-section" aria-labelledby="about-heading">
+        <div class="lip-tabpanel" role="tabpanel" data-panel-group="sections" aria-labelledby="tab-section-about" hidden="until-found">
+          <section id="about" class="lip-section" aria-labelledby="about-heading">
         <div class="lip-sec-head">
           <h2 id="about-heading">03 // About Rom Adams (romdalf)</h2>
           <span class="lip-sec-tag">./about/rom-adams.txt</span>
@@ -1369,6 +1357,8 @@
           </article>
         </div>
       </section>
+        </div>
+      </div>
 
     </main>
 
@@ -1402,10 +1392,14 @@
       });
 
       function initTabs(root) {
-        const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
-        const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+        const group = root.getAttribute('data-tabs');
+        const tablist = root.querySelector('[role="tablist"][data-tab-group="' + group + '"]');
+        if (!tablist) return null;
 
-        function activateTab(selectedTab, shouldFocus) {
+        const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(root.querySelectorAll('[role="tabpanel"][data-panel-group="' + group + '"]'));
+
+        function activateTab(selectedTab, shouldFocus, updateHash) {
           tabs.forEach(function (tab) {
             const isSelected = tab === selectedTab;
             tab.setAttribute('aria-selected', String(isSelected));
@@ -1427,6 +1421,15 @@
             }
           });
 
+          if (updateHash && group === 'sections') {
+            const hash = selectedTab.getAttribute('data-section-hash');
+            if (hash) {
+              try {
+                history.replaceState(null, '', '#' + hash);
+              } catch (_) {}
+            }
+          }
+
           selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           if (shouldFocus) {
             selectedTab.focus();
@@ -1435,7 +1438,7 @@
 
         tabs.forEach(function (tab, index) {
           tab.addEventListener('click', function () {
-            activateTab(tab, false);
+            activateTab(tab, false, true);
           });
 
           tab.addEventListener('keydown', function (event) {
@@ -1452,25 +1455,50 @@
 
             if (nextIndex !== null) {
               event.preventDefault();
-              activateTab(tabs[nextIndex], true);
+              activateTab(tabs[nextIndex], true, true);
             }
           });
         });
 
         root.addEventListener('beforematch', function (event) {
-          const matchedPanel = event.target.closest('[role="tabpanel"]');
+          const matchedPanel = event.target.closest('[role="tabpanel"][data-panel-group="' + group + '"]');
           if (!matchedPanel) return;
           const tabId = matchedPanel.getAttribute('aria-labelledby');
           const matchedTab = tabs.find(function (t) {
             return t.id === tabId;
           });
           if (matchedTab) {
-            activateTab(matchedTab, false);
+            activateTab(matchedTab, false, false);
           }
         });
+
+        return { tabs: tabs, activateTab: activateTab };
       }
 
-      document.querySelectorAll('[data-tabs]').forEach(initTabs);
+      const tabControllers = {};
+      document.querySelectorAll('[data-tabs]').forEach(function (root) {
+        const group = root.getAttribute('data-tabs');
+        const controller = initTabs(root);
+        if (controller) {
+          tabControllers[group] = controller;
+        }
+      });
+
+      function syncSectionFromHash() {
+        const sections = tabControllers.sections;
+        if (!sections) return;
+        const hash = window.location.hash.replace(/^#/, '');
+        if (!hash) return;
+        const targetTab = sections.tabs.find(function (tab) {
+          return tab.getAttribute('data-section-hash') === hash;
+        });
+        if (targetTab) {
+          sections.activateTab(targetTab, false, false);
+        }
+      }
+
+      syncSectionFromHash();
+      window.addEventListener('hashchange', syncSectionFromHash);
     })();
   </script>
 

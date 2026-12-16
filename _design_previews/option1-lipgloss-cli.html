@@ -462,14 +462,18 @@
       border-block-end: 3px solid var(--pink-bright);
     }
 
-    /* Zero padding/border/margin/background on tabpanel so hidden="until-found" leaves zero remnants */
+    /* Zero padding/border/margin/background on tabpanel so hidden="until-found" leaves zero remnants.
+       Use normal block flow so hidden panels collapse cleanly and never overlay clicks. */
     .lip-panels {
-      display: grid;
+      display: block;
     }
 
     .lip-tabpanel {
-      grid-area: 1 / 1;
       min-inline-size: 0;
+    }
+
+    .lip-tabpanel[hidden] {
+      pointer-events: none;
     }
 
     /* Lip Gloss Content Box inside Tabpanel */

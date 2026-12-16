@@ -217,16 +217,42 @@ class TestBeezyDevWebsite(unittest.TestCase):
             'aria-live="polite"',
             "aria-pressed=",
             "A11Y: WCAG-AA",
+            'data-tabs="sections"',
+            'data-tab-group="sections"',
+            'data-panel-group="sections"',
             'data-tabs="projects"',
+            'data-tab-group="projects"',
             'data-tabs="research"',
+            'data-tab-group="research"',
+            'id="tab-section-projects"',
+            'id="tab-section-research"',
+            'id="tab-section-about"',
+            "hashchange",
             'hidden="until-found"',
             "beforematch",
         ]:
             self.assertIn(token, html)
 
-        self.assertEqual(len(re.findall(r'<div[^>]*role="tablist"', html)), 2)
-        self.assertEqual(html.count('<button type="button" role="tab"'), 9)
-        self.assertEqual(len(re.findall(r'<div[^>]*role="tabpanel"', html)), 9)
+        section_tab_ids = ["tab-section-projects", "tab-section-research", "tab-section-about"]
+        section_positions = [html.index(f'id="{tid}"') for tid in section_tab_ids]
+        self.assertEqual(section_positions, sorted(section_positions), "Section tabs are not in order")
+        self.assertIn('id="tab-section-projects" class="lip-tab" aria-selected="true"', html)
+        self.assertIn(
+            '<div class="lip-tabpanel" role="tabpanel" data-panel-group="sections" aria-labelledby="tab-section-research" hidden="until-found">',
+            html,
+        )
+        self.assertIn(
+            '<div class="lip-tabpanel" role="tabpanel" data-panel-group="sections" aria-labelledby="tab-section-about" hidden="until-found">',
+            html,
+        )
+        self.assertNotIn('<nav class="lip-nav"', html)
+
+        self.assertEqual(len(re.findall(r'<div[^>]*role="tablist"', html)), 3)
+        self.assertEqual(html.count('<button type="button" role="tab"'), 12)
+        self.assertEqual(len(re.findall(r'<div[^>]*role="tabpanel"', html)), 12)
+        self.assertNotIn("grid-area: 1 / 1", html)
+        self.assertIn(".lip-tabpanel[hidden]", html)
+        self.assertIn("pointer-events: none", html)
         self.assertNotIn("aria-controls=", html)
         self.assertNotIn("onclick=", html)
         self.assertNotIn("onsubmit=", html)
@@ -476,6 +502,8 @@ class TestDesignPreviews(unittest.TestCase):
                 self.assertEqual(len(re.findall(r'<div[^>]*role="tabpanel"', html)), expected_tab_count)
                 self.assertIn('hidden="until-found"', html)
                 self.assertIn("beforematch", html)
+                self.assertNotIn("grid-area: 1 / 1", html)
+                self.assertIn("pointer-events: none", html)
                 self.assertNotIn("aria-controls=", html)
 
                 # About section must omit email while retaining GitHub and LinkedIn

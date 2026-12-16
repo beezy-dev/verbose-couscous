@@ -355,14 +355,18 @@
       border-block-end: 3px solid var(--accent);
     }
 
-    /* Zero gap/padding/border/background on tabpanel so hidden="until-found" leaves zero remnants */
+    /* Zero gap/padding/border/background on tabpanel so hidden="until-found" leaves zero remnants.
+       Use normal block flow so hidden panels collapse cleanly and never overlay clicks. */
     .ascii-panels {
-      display: grid;
+      display: block;
     }
 
     .ascii-tabpanel {
-      grid-area: 1 / 1;
       min-inline-size: 0;
+    }
+
+    .ascii-tabpanel[hidden] {
+      pointer-events: none;
     }
 
     /* ASCII Framed Cards */
