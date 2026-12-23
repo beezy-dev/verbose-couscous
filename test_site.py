@@ -128,16 +128,25 @@ class TestBeezyDevWebsite(unittest.TestCase):
             "Kleidi",
             "KMSv2",
             "https://github.com/beezy-dev/kleidi",
+            "https://kleidi.beezy.dev",
+            "https://github.com/beezy-dev/kleidi/releases",
+            "https://github.com/beezy-dev/kleidi/blob/dev/v2/kleidiv2.md",
+            "v1.2.1",
+            "v1.3.0",
+            "v2.0.0",
+            "TPM",
+            "systemd",
+            '<span class="lip-badge lip-badge--active">Active &middot; 2024&ndash;Present &middot; KMSv2</span>',
             "AIMES",
             "ENNOIA",
             "Discoblocks",
             "https://github.com/ondat/discoblocks",
             "https://github.com/ondat/trousseau",
-            "2024&ndash;2026",
+            "2024&ndash;Present",
             "2020&ndash;2024",
             "2021&ndash;2024",
             "R&amp;D",
-            "Paused",
+            "Active",
             "Deprecated",
             "cognitive lineage",
             "data plane",
@@ -155,6 +164,8 @@ class TestBeezyDevWebsite(unittest.TestCase):
             "Identity validation in agentic workflow",
         ]:
             self.assertIn(term, html_norm, f"index.html missing required term: {term}")
+
+        self.assertNotIn('lip-badge--paused">Paused', html_norm)
 
         self.assertIn("fractional engineering", html_lower)
 
